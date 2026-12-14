@@ -91,8 +91,12 @@ class _FinanceiroScreenState extends State<FinanceiroScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(abertas.isEmpty ? 'Tudo em dia' : 'Em aberto', style: const TextStyle(color: Cores.textoSuave, fontSize: 13)),
-                          Text(abertas.isEmpty ? 'Nenhuma mensalidade pendente' : Helpers.moeda(emAberto),
-                              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: Text(abertas.isEmpty ? 'Nenhuma mensalidade pendente' : Helpers.moeda(emAberto),
+                                style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
+                          ),
                         ],
                       ),
                     ),

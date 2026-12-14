@@ -322,12 +322,15 @@ class _Frequencia extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          Row(
-            children: [
-              _Numero(valor: '${freq.treinosSemana}/${freq.diasPorSemana}', rotulo: 'Nesta semana'),
-              _Numero(valor: '${freq.semanasSeguidas}', rotulo: freq.semanasSeguidas == 1 ? 'Semana seguida' : 'Semanas seguidas'),
-              _Numero(valor: freq.ultimoTreino == null ? '--' : '${freq.ultimoTreino!.day}/${freq.ultimoTreino!.month}', rotulo: 'Último treino'),
-            ],
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _Numero(valor: '${freq.treinosSemana}/${freq.diasPorSemana}', rotulo: 'Nesta semana'),
+                _Numero(valor: '${freq.semanasSeguidas}', rotulo: freq.semanasSeguidas == 1 ? 'Semana seguida' : 'Semanas seguidas'),
+                _Numero(valor: freq.ultimoTreino == null ? '--' : '${freq.ultimoTreino!.day}/${freq.ultimoTreino!.month}', rotulo: 'Último treino'),
+              ],
+            ),
           ),
         ],
       ),
@@ -404,12 +407,15 @@ class _EvolucaoState extends State<_Evolucao> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            _Numero(valor: '${ultimos30.length}', rotulo: 'Treinos em 30 dias'),
-            _Numero(valor: '$series', rotulo: 'Séries feitas'),
-            _Numero(valor: repeticoes >= 1000 ? '${(repeticoes / 1000).toStringAsFixed(1).replaceAll('.', ',')} mil' : '$repeticoes', rotulo: 'Repetições'),
-          ],
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _Numero(valor: '${ultimos30.length}', rotulo: 'Treinos em 30 dias'),
+              _Numero(valor: '$series', rotulo: 'Séries feitas'),
+              _Numero(valor: repeticoes >= 1000 ? '${(repeticoes / 1000).toStringAsFixed(1).replaceAll('.', ',')} mil' : '$repeticoes', rotulo: 'Repetições'),
+            ],
+          ),
         ),
         const SizedBox(height: 12),
         Cartao(
@@ -516,6 +522,7 @@ class _Numero extends StatelessWidget {
           border: Border.all(color: Cores.borda),
         ),
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(valor, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
             const SizedBox(height: 2),

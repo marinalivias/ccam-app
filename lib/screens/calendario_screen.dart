@@ -155,12 +155,15 @@ class _CalendarioScreenState extends State<CalendarioScreen> {
                   ),
                 ),
                 const SizedBox(height: 10),
-                Row(
-                  children: [
-                    _Resumo(valor: '$treinosMes', rotulo: treinosMes == 1 ? 'Treino no mês' : 'Treinos no mês'),
-                    _Resumo(valor: '$completosMes', rotulo: completosMes == 1 ? 'Completo' : 'Completos'),
-                    _Resumo(valor: previstosMes == 0 ? '--' : '${(treinosMes * 100 / previstosMes).round().clamp(0, 100)}%', rotulo: 'Dos previstos'),
-                  ],
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _Resumo(valor: '$treinosMes', rotulo: treinosMes == 1 ? 'Treino no mês' : 'Treinos no mês'),
+                      _Resumo(valor: '$completosMes', rotulo: completosMes == 1 ? 'Completo' : 'Completos'),
+                      _Resumo(valor: previstosMes == 0 ? '--' : '${(treinosMes * 100 / previstosMes).round().clamp(0, 100)}%', rotulo: 'Dos previstos'),
+                    ],
+                  ),
                 ),
                 TituloSecao('${Helpers.obterDiaAtual(_selecionado.weekday)}, ${Helpers.dataPorExtenso(_selecionado)}'),
                 if (_carregandoMes)
@@ -281,6 +284,7 @@ class _Resumo extends StatelessWidget {
           border: Border.all(color: Cores.borda),
         ),
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(valor, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
             const SizedBox(height: 2),

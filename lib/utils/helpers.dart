@@ -52,7 +52,7 @@ class Helpers {
   static String moeda(double v) {
     final partes = v.toStringAsFixed(2).split('.');
     final inteiro = partes[0].replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => '.');
-    return 'R\$ $inteiro,${partes[1]}';
+    return 'R\$\u00A0$inteiro,${partes[1]}';
   }
 
   static bool mesmoDia(DateTime a, DateTime b) => a.year == b.year && a.month == b.month && a.day == b.day;

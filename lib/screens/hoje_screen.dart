@@ -319,6 +319,9 @@ class _ResumoSemana extends StatelessWidget {
                       children: [
                         Text(
                           Helpers.diasCurtos[i],
+                          maxLines: 1,
+                          softWrap: false,
+                          overflow: TextOverflow.visible,
                           style: TextStyle(
                             fontSize: 11.5,
                             color: ehHoje ? Cores.texto : Cores.textoFraco,

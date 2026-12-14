@@ -36,6 +36,13 @@ class CcamApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'CCAM',
       theme: temaCcam(),
+      builder: (context, child) {
+        final mq = MediaQuery.of(context);
+        return MediaQuery(
+          data: mq.copyWith(textScaler: mq.textScaler.clamp(minScaleFactor: 0.85, maxScaleFactor: 1.15)),
+          child: child!,
+        );
+      },
       home: Api.instancia.logado ? const _Abertura() : const LoginScreen(),
     );
   }

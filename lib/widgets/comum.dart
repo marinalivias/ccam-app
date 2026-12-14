@@ -144,7 +144,7 @@ class Selo extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
         border: Border.all(color: borda),
       ),
-      child: Text(texto, style: TextStyle(color: cor, fontSize: 12, fontWeight: FontWeight.w700)),
+      child: Text(texto, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: cor, fontSize: 12, fontWeight: FontWeight.w700)),
     );
   }
 }

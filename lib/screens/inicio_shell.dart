@@ -112,7 +112,7 @@ class _InicioShellState extends State<InicioShell> with WidgetsBindingObserver {
           ),
           (
             const FinanceiroScreen(),
-            const NavigationDestination(icon: Icon(Icons.account_balance_wallet_outlined), selectedIcon: Icon(Icons.account_balance_wallet), label: 'Financeiro'),
+            const NavigationDestination(icon: Icon(Icons.account_balance_wallet_outlined), selectedIcon: Icon(Icons.account_balance_wallet), label: 'Finanças'),
           ),
           if (temLoja)
             (
@@ -135,11 +135,14 @@ class _InicioShellState extends State<InicioShell> with WidgetsBindingObserver {
               ],
             ),
           ),
-          bottomNavigationBar: NavigationBar(
-            selectedIndex: aba,
-            labelBehavior: abas.length > 5 ? NavigationDestinationLabelBehavior.onlyShowSelected : null,
-            onDestinationSelected: (i) => setState(() => _aba = i),
-            destinations: [for (final a in abas) a.$2],
+          bottomNavigationBar: MediaQuery(
+            data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling),
+            child: NavigationBar(
+              selectedIndex: aba,
+              labelBehavior: abas.length > 5 ? NavigationDestinationLabelBehavior.onlyShowSelected : null,
+              onDestinationSelected: (i) => setState(() => _aba = i),
+              destinations: [for (final a in abas) a.$2],
+            ),
           ),
         );
       },

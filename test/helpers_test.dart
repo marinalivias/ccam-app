@@ -36,8 +36,8 @@ void main() {
 
     test('Formato ISO e moeda', () {
       expect(Helpers.isoData(DateTime(2026, 3, 5)), '2026-03-05');
-      expect(Helpers.moeda(1299.9), 'R\$ 1.299,90');
-      expect(Helpers.moeda(99.9), 'R\$ 99,90');
+      expect(Helpers.moeda(1299.9), 'R\$\u00A01.299,90');
+      expect(Helpers.moeda(99.9), 'R\$\u00A099,90');
     });
   });
 }
